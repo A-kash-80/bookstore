@@ -15,6 +15,7 @@ function AllBooks() {
   const [allBooks, setAllBooks] = useState([])
   const [categoryList, setCategoryList] = useState([])
   const [dummyallBooks, setDummmyAllBooks] = useState([])
+  const [loading, setLoading] = useState(true)
   const {searchKey,setSearchKey}= useContext(searchContext)  
 
 
@@ -26,12 +27,26 @@ function AllBooks() {
   },[searchKey])
 
   const getBooks = async () => {
-    const res = await getBooksAPI(searchKey);
-    if (res.status == 200) {
-        setAllBooks(res.data);
-        setDummmyAllBooks(res.data)
-        const tempCategoryList=res.data.map(bk=>bk.category)
-        setCategoryList([...new Set(tempCategoryList)])
+    setLoading(true)
+    try {
+      const res = await getBooksAPI(searchKey);
+      if (res.status === 200) {
+          setAllBooks(res.data);
+          setDummmyAllBooks(res.data)
+          const tempCategoryList=res.data.map(bk=>bk.category)
+          setCategoryList([...new Set(tempCategoryList)])
+      } else {
+          setAllBooks([])
+          setDummmyAllBooks([])
+          setCategoryList([])
+      }
+    } catch (error) {
+      console.error('Failed to load books', error)
+      setAllBooks([])
+      setDummmyAllBooks([])
+      setCategoryList([])
+    } finally {
+      setLoading(false)
     }
 };
 
@@ -83,10 +98,12 @@ const filterBooks=(category)=>{
             {/* <div className='md:grid grid-cols-4 mt-3'> */}
             <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6'>
              {  
-             allBooks?.length > 0 ?
+             loading ?
+             <p className='font-bold text-center my-3'>Loading books...</p>
+             : allBooks?.length > 0 ?
              allBooks?.map(book=>(
-                <div className="p-3">
-  <div hidden={book?.status=='Pending' || book?.status=='Sold'} className="shadow p-3 rounded text-center h-[420px] flex flex-col">
+                <div key={book._id} className="p-3">
+  <div className="shadow p-3 rounded text-center h-[420px] flex flex-col">
     <Link
       to={`/view/${book._id}/book`}
       className="h-64 w-full flex items-center justify-center"
@@ -109,7 +126,7 @@ const filterBooks=(category)=>{
 </div>
              ))
              :
-             <p className='font-bold text-center my-3'>Loading.....</p>
+             <p className='font-bold text-center my-3 col-span-full'>No approved books found. New listings appear here after admin approval.</p>
               
               }
 
