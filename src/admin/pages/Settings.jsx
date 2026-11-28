@@ -1,5 +1,5 @@
 import React from 'react'
-import Adminheader from '../components/Adminheader'
+import Adminheader from '../components/AdminHeader'
 import Sidebar from '../components/Sidebar'
 
 function Settings() {

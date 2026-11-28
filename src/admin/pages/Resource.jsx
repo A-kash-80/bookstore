@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import Adminheader from "../components/Adminheader";
+import Adminheader from "../components/AdminHeader";
 import Sidebar from "../components/Sidebar";
 import { BooksAPI, editBookStatusAPI, getAllUserAPI } from "../../services/allAPI";
 import { useEffect } from "react";

@@ -1,5 +1,5 @@
 import React from 'react'
-import Adminheader from '../components/Adminheader'
+import Adminheader from '../components/AdminHeader'
 import Sidebar from '../components/Sidebar'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faBook, faUsers, faUserTie } from '@fortawesome/free-solid-svg-icons'
